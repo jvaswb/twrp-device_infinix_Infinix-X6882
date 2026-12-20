@@ -49,10 +49,9 @@ export LC_ALL="C"
 
 # Clone to fix build on minimal manifest
 git clone https://android.googlesource.com/platform/external/gflags/ -b android-12.1.0_r4 external/gflags
-git clone https://github.com/jvaswb/twrp-device_infinix_X688-common.git device/transsion/mt6789-common -b fox_12.1 --depth=1
 
 # Patches
-P="$PWD/device/transsion/mt6789-common/patches/0001-minuitwrp-add-LED-brightness-haptics-fallback.patch"
+P="$PWD/device/infinix/Infinix-X6882/patches/0001-Change-haptics-activation-file-path.patch"
 cd bootable/recovery
 if git apply --reverse --check --ignore-whitespace "$P" > /dev/null 2>&1; then
     echo "OK: Already patched"
